@@ -1,0 +1,105 @@
+= Antora Tabs Extension
+:url-antora-docs: https://docs.antora.org/antora/latest
+:url-tabs: https://github.com/asciidoctor/asciidoctor-tabs
+:url-tabs-npm: https://www.npmjs.com/package/@asciidoctor/tabs
+:toc: preamble
+:toc-title: Contents
+
+An Antora extension that integrates {url-tabs}[@asciidoctor/tabs] into your documentation site automatically.
+It registers the Asciidoctor extension and injects the required CSS and JS assets into the UI -- no supplemental files or partial overrides needed.
+
+== Prerequisites
+
+* Node.js 18 or newer
+* Antora 3.0 or newer
+* The {url-tabs-npm}[@asciidoctor/tabs] npm package
+
+== Install
+
+Install both this extension and `@asciidoctor/tabs` into your Antora playbook project:
+
+[,console]
+----
+$ npm i antora-tabs-extension @asciidoctor/tabs
+----
+
+== Register
+
+Open your Antora playbook file and register the extension under the `antora.extensions` key:
+
+.antora-playbook.yml
+[,yaml]
+----
+antora:
+  extensions:
+  - antora-tabs-extension
+----
+
+That's it.
+You do *not* need to add `@asciidoctor/tabs` to `asciidoc.extensions`, configure `ui.supplemental_files`, or modify any Handlebars partials.
+The extension handles all of that for you.
+
+== Configure
+
+The extension works with zero configuration.
+The following optional settings are available for {url-tabs}[tabs sync] persistence:
+
+.antora-playbook.yml
+[,yaml]
+----
+antora:
+  extensions:
+  - require: antora-tabs-extension
+    sync_storage_key: preferred-tab
+    sync_storage_scope: session
+----
+
+[cols="1,1,3"]
+|===
+|Key |Default |Description
+
+|`sync_storage_key`
+|_(not set)_
+|Storage key for persisting the selected tab across pages.
+When set, a `data-sync-storage-key` attribute is added to the tabs script tag.
+
+|`sync_storage_scope`
+|`local`
+|Set to `session` to use session storage instead of local storage.
+Only takes effect when `sync_storage_key` is set.
+|===
+
+== How It Works
+
+When Antora runs, this extension hooks into two lifecycle events:
+
+`beforeProcess`::
+Registers `@asciidoctor/tabs` as an Asciidoctor extension so the tabs syntax is recognized during document conversion.
+
+`uiLoaded`::
+Adds the tabs CSS and JS from the `@asciidoctor/tabs` package as vendor assets in the UI catalog, and appends the corresponding `<link>` and `<script>` tags to the `head-styles.hbs` and `footer-scripts.hbs` partials.
+
+If any of these assets or references already exist in your UI (e.g., from a custom UI bundle), the extension detects this and skips them to avoid conflicts.
+
+== Development
+
+Clone the repository and install dependencies:
+
+[,console]
+----
+$ git clone <repo-url> && cd tabs-extension
+$ npm install
+----
+
+Run the tests:
+
+[,console]
+----
+$ npm test
+----
+
+Tests use the Node.js built-in test runner (`node:test`) following Antora extension conventions.
+
+== License
+
+MIT
