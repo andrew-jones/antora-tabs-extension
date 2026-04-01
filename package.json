@@ -1,0 +1,46 @@
+{
+  "name": "@andrew-jones/antora-tabs-extension",
+  "version": "1.0.0",
+  "description": "An Antora extension that integrates @asciidoctor/tabs, automatically injecting the required CSS and JS assets and registering the Asciidoctor extension.",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*-test.js",
+    "lint": "eslint ."
+  },
+  "files": [
+    "lib/"
+  ],
+  "keywords": [
+    "antora",
+    "antora-extension",
+    "asciidoctor",
+    "tabs"
+  ],
+  "peerDependencies": {
+    "@asciidoctor/tabs": ">=1.0.0-beta.6"
+  },
+  "devDependencies": {
+    "@asciidoctor/core": "^2.2.8",
+    "@asciidoctor/tabs": "^1.0.0-beta.6",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.1.0",
+    "globals": "^17.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andrew-jones/antora-tabs-extension.git"
+  },
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/andrew-jones/antora-tabs-extension/issues"
+  },
+  "homepage": "https://github.com/andrew-jones/antora-tabs-extension#readme"
+}
